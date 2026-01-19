@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Backend & Node.js – Made Simple</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .slide-container {
+        width: 90%;
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        animation: slideFade 0.7s ease;
+        position: relative;
+      }
+
+      h1 {
+        font-size: 2.6rem;
+        margin-bottom: 10px;
+        animation: popIn 0.6s ease;
+      }
+
+      p {
+        font-size: 1.3rem;
+        line-height: 1.7;
+        opacity: 0.95;
+        animation: fadeUp 0.6s ease;
+      }
+
+      code {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 14px;
+        border-radius: 10px;
+        display: block;
+        margin-top: 20px;
+        font-size: 1.1rem;
+        color: #00eaff;
+      }
+
+      .controls {
+        margin-top: 35px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      button {
+        padding: 12px 28px;
+        border-radius: 30px;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+        background: #00d2ff;
+        color: #000;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+        background: #00aaff;
+      }
+
+      .slide-number {
+        position: absolute;
+        bottom: 20px;
+        right: 30px;
+        opacity: 0.6;
+        font-size: 0.9rem;
+      }
+
+      .highlight {
+        color: #00ffcc;
+        font-weight: bold;
+        animation: pulse 1.5s infinite;
+      }
+
+      /* Animations */
+      @keyframes slideFade {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="slide-container" id="slide">
+      <!-- Slide content injected by JS -->
+    </div>
+
+    <div class="slide-number" id="slideNumber"></div>
+
+    <script>
+      const slides = [
+        {
+          title: 'Backend & Node.js 🚀',
+          content: `
+          <p><strong>No Fear. No Pressure.</strong></p>
+          <p>This session is for beginners 👨‍🎓</p>
+          <p>Goal: <span class="highlight">Confidence</span>, not complexity 😄</p>
+        `,
+        },
+        {
+          title: 'Quick Question 🙋',
+          content: `
+          <p>Who thinks backend is hard? 😨</p>
+          <p>Who thinks only smart people do backend?</p>
+          <p><strong class="highlight">Today, we break this myth 💥</strong></p>
+        `,
+        },
+        {
+          title: 'What is Backend?',
+          content: `
+          <p>Backend is just a program that:</p>
+          <p><strong>Listens 👂 and Responds 🗣️</strong></p>
+          <p>No magic. No fear 😎</p>
+        `,
+        },
+        {
+          title: 'Restaurant Example 🍽️',
+          content: `
+          <p>Menu → Frontend</p>
+          <p>Kitchen → Backend</p>
+          <p>Waiter → API</p>
+          <p><strong class="highlight">Backend = Kitchen 👨‍🍳</strong></p>
+        `,
+        },
+        {
+          title: 'How Backend Works',
+          content: `
+          <p>Browser → Backend → Response</p>
+          <p>Simple communication 📡</p>
+          <p>If you understand this, you understand backend 👍</p>
+        `,
+        },
+        {
+          title: 'What is Node.js?',
+          content: `
+          <p>Node.js allows JavaScript to run</p>
+          <p><strong class="highlight">Outside the Browser 🌍</strong></p>
+          <p>JS is no longer frontend-only 💙</p>
+        `,
+        },
+        {
+          title: 'Live Backend Code 💻',
+          content: `
+          <p>This is a real backend server:</p>
+          <code>
+  const http = require("http");
+  
+  http.createServer((req, res) => {
+    res.end("Hello from Backend 🚀");
+  }).listen(3000);
+          </code>
+          <p>Yes 😄 this is backend!</p>
+        `,
+        },
+        {
+          title: 'HTTP Methods 🌐',
+          content: `
+          <p>Backend understands actions using <strong>HTTP methods</strong></p>
+          <p><span class="highlight">GET</span> → Get data 📥</p>
+          <p><span class="highlight">POST</span> → Send data 📤</p>
+          <p><span class="highlight">PUT</span> → Update data ✏️</p>
+          <p><span class="highlight">DELETE</span> → Remove data 🗑️</p>
+        `,
+        },
+        {
+          title: 'What is CRUD? 🔄',
+          content: `
+          <p><strong>CRUD</strong> is what backend mostly does:</p>
+          <p>Create ➕</p>
+          <p>Read 📖</p>
+          <p>Update ✏️</p>
+          <p>Delete ❌</p>
+          <p class="highlight">90% backend = CRUD 😄</p>
+        `,
+        },
+        {
+          title: 'Did We Use Any Hard Concept?',
+          content: `
+          <p>❌ No Database</p>
+          <p>❌ No Heavy Theory</p>
+          <p>✅ Still built backend 🎉</p>
+        `,
+        },
+        {
+          title: 'Final Message ❤️',
+          content: `
+          <p>If you understand this…</p>
+          <p><strong class="highlight">You can do Backend 💪</strong></p>
+          <p>Fear goes first. Skills come next.</p>
+        `,
+        },
+      ];
+
+      let currentSlide = 0;
+
+      function renderSlide() {
+        const slide = slides[currentSlide];
+        document.getElementById('slide').innerHTML = `
+        <h1>${slide.title}</h1>
+        ${slide.content}
+        <div class="controls">
+          <button onclick="prevSlide()">⬅ Previous</button>
+          <button onclick="nextSlide()">Next ➡</button>
+        </div>
+      `;
+        document.getElementById('slideNumber').innerText = `Slide ${
+          currentSlide + 1
+        } / ${slides.length}`;
+      }
+
+      function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+          currentSlide++;
+          renderSlide();
+        }
+      }
+
+      function prevSlide() {
+        if (currentSlide > 0) {
+          currentSlide--;
+          renderSlide();
+        }
+      }
+
+      // Keyboard navigation 🎯
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      renderSlide();
+    </script>
+  </body>
+</html>
